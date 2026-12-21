@@ -1,0 +1,60 @@
+name: Musaddek AI Trader
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '*/5 * * * *'
+
+jobs:
+  signal:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send random signal
+        env:
+          BOT_TOKEN: ${{8627137307 }}
+          CHAT_ID: ${{6431510968 }}
+        run: |
+          python - <<'PY'
+          import os
+          import random
+          import requests
+          from datetime import datetime
+
+          pairs = [
+              "EUR/USD",
+              "GBP/USD",
+              "USD/JPY",
+              "AUD/USD",
+              "EUR/JPY"
+          USD/BDT
+          USD/ZAR
+          USD/BRL
+      
+          ]
+
+          pair = random.choice(pairs)
+          signal = random.choice(["CALL 🟢", "PUT 🔴"])
+
+          message = f"""
+          🤖 MUSADDEK AI TRADER
+
+          💱 Pair: {pair}
+          📊 Signal: {signal}
+          ⏳ Expiry: 1 Minute
+
+          ⚠️ RANDOM DEMO SIGNAL
+          ❌ NO MARKET ANALYSIS
+          """
+
+          response = requests.post(
+              f"https://api.telegram.org/bot{os.environ['BOT_TOKEN']}/sendMessage",
+              data={
+                  "chat_id": os.environ["CHAT_ID"],
+                  "text": message
+              },
+              timeout=20
+          )
+
+          response.raise_for_status()
+          print("Signal sent successfully")
+          PY
